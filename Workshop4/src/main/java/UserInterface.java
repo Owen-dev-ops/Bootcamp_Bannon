@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -15,15 +16,15 @@ public class UserInterface {
     public static void run() {
         UserInterface ui = new UserInterface(DealershipFileManager.getDealership());
         ui.dealership.setInventory(DealershipFileManager.readInventory());
+        ui.dealership.setContracts(ContractDataManager.readContracts());
+
         System.out.printf("%sWelcome to LotFinder%s\n", ColorCodes.GREEN_BACKGROUND, ColorCodes.RESET);
         while(true){
             ui.display();
         }
     }
 
-
     public void display() {
-
         System.out.printf("\n%s%s%sLotFinder:%s\n" +
                 "%s1:%s Find Vehicles within a price range\n" +
                 "%s2:%s Find vehicles by make / model\n" +
@@ -34,7 +35,8 @@ public class UserInterface {
                 "%s7:%s List ALL vehicles\n" +
                 "%s8:%s Add a vehicle\n" +
                 "%s9:%s Remove a vehicle\n" +
-                "%s99:%s Quit\n------------------------------------------\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.GREEN, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET);
+                "%s10:%s Sell / Lease a vehicle\n" +
+                "%s99:%s Quit\n------------------------------------------\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.GREEN, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET,ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET);
 
         Scanner scanner = new Scanner(System.in);
         String userInput = scanner.nextLine();
@@ -68,8 +70,13 @@ public class UserInterface {
             case "9", "remove-vehicle":
                 processRemoveVehicleRequest();
                 break;
+            case "10", "sell-or-lease-vehicle":
+                processSaleLeaseVehicleRequest();
+                break;
             case "99", "quit":
                 System.out.println("Goodbye");
+                DealershipFileManager.saveDealership(dealership);
+                ContractDataManager.saveContracts(dealership);
                 System.exit(0);
                 break;
         }
@@ -119,11 +126,7 @@ public class UserInterface {
         }
 
         List<Vehicle> searchResults = new ArrayList<>();
-        for(Vehicle vehicle : dealership.getInventory()){
-            if(vehicle.getPrice().compareTo(low) == 1 && vehicle.getPrice().compareTo(high) == -1){
-                searchResults.add(vehicle);
-            }
-        }
+        searchResults = List.copyOf(dealership.getVehiclesByPrice(low, high));
 
         displayVehicles(searchResults);
     }
@@ -134,14 +137,7 @@ public class UserInterface {
 
         System.out.printf("%s%sEnter the make and model%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         String makeAndModel = scanner.nextLine().trim().toLowerCase();
-        for (Vehicle vehicle : dealership.getInventory()) {
-            String combinedMakeModel = (vehicle.getMake() + " " + vehicle.getModel()).toLowerCase();
-            if (combinedMakeModel.contains(makeAndModel)) {
-                searchResults.add(vehicle);
-            }else if(vehicle.getMake().toLowerCase().contains(makeAndModel) || vehicle.getModel().toLowerCase().contains(makeAndModel)){
-                searchResults.add(vehicle);
-            }
-        }
+        searchResults = List.copyOf(dealership.getVehiclesByMakeModel(makeAndModel));
 
         displayVehicles(searchResults);
     }
@@ -175,11 +171,7 @@ public class UserInterface {
         }
         highYear = Integer.parseInt(userInput);
 
-        for(Vehicle vehicle : dealership.getInventory()){
-            if(vehicle.getYear() >= lowYear && vehicle.getYear() <= highYear){
-                searchResults.add(vehicle);
-            }
-        }
+        searchResults = List.copyOf(dealership.getVehiclesByYear(lowYear, highYear));
         displayVehicles(searchResults);
     }
 
@@ -188,13 +180,9 @@ public class UserInterface {
         List<Vehicle> searchResults = new ArrayList<>();
         boolean validAnswer = false;
 
-        System.out.printf("%s%sEnter vehicle color (low)%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-        String color = scanner.nextLine().trim();
-        for(Vehicle vehicle : dealership.getInventory()){
-            if(vehicle.getColor().contains(color)){
-                searchResults.add(vehicle);
-            }
-        }
+        System.out.printf("%s%sEnter vehicle color%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        String color = scanner.nextLine().trim().toLowerCase();
+        searchResults = dealership.getVehiclesByColor(color);
         displayVehicles(searchResults);
     }
 
@@ -227,11 +215,7 @@ public class UserInterface {
         }
         highMileage = Integer.parseInt(userInput);
 
-        for(Vehicle vehicle : dealership.getInventory()){
-            if(vehicle.getOdometer() >= lowMileage && vehicle.getOdometer() <= highMileage){
-                searchResults.add(vehicle);
-            }
-        }
+        searchResults = List.copyOf(dealership.getVehiclesByMileage(lowMileage, highMileage));
         displayVehicles(searchResults);
     }
 
@@ -241,11 +225,7 @@ public class UserInterface {
 
         System.out.printf("%s%sEnter the vehicle type%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         String type = scanner.nextLine().trim().toLowerCase();
-        for (Vehicle vehicle : dealership.getInventory()) {
-            if (vehicle.getVehicleType().contains(type)) {
-                searchResults.add(vehicle);
-            }
-        }
+        searchResults = dealership.getVehiclesByType(type);
 
         displayVehicles(searchResults);
     }
@@ -257,53 +237,242 @@ public class UserInterface {
 
     public void processAddVehicleRequest() {
         boolean validAnswer = false;
-        System.out.printf("%s%sAdding New Vehicle%s:", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        String userInput = "";
+        Scanner scanner = new Scanner(System.in);
+        Vehicle newVehicle = null;
+        int vin;
+        int year;
+        String make;
+        String model;
+        String vehicleType;
+        String color;
+        int odometer;
+        BigDecimal price = null;
+
+        System.out.printf("%s%sAdding New Vehicle%s:\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
 
         while(!validAnswer){
-            System.out.printf("%s%sVin%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-            // get vin
+            System.out.printf("%s%sEnter vin%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+            userInput = scanner.nextLine();
+            validAnswer = validateInt(userInput);
+        }
+        vin = Integer.parseInt(userInput);
+        validAnswer = false;
 
+        while(!validAnswer){
             System.out.printf("%s%sYear%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-            // get year
+            userInput = scanner.nextLine();
+            validAnswer = validateInt(userInput);
+        }
+        year = Integer.parseInt(userInput);
+        validAnswer = false;
 
-            System.out.printf("%s%sMake%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-            // get make
+        System.out.printf("%s%sMake%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        make = scanner.nextLine().trim().toLowerCase();
 
-            System.out.printf("%s%sModel%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-            // get model
+        System.out.printf("%s%sModel%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        model = scanner.nextLine().trim().toLowerCase();
 
-            System.out.printf("%s%sVehicle Type%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-            // get vehicle type
+        System.out.printf("%s%sVehicle Type%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        vehicleType = scanner.nextLine().trim().toLowerCase();
 
-            System.out.printf("%s%sColor%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-            // get color
+        System.out.printf("%s%sColor%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        color = scanner.nextLine().trim().toLowerCase();
 
+        while(!validAnswer){
             System.out.printf("%s%sOdometer%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-            // get odometer
+            userInput = scanner.nextLine();
+            validAnswer = validateInt(userInput);
+        }
+        odometer = Integer.parseInt(userInput);
+        validAnswer = false;
 
-            System.out.printf("%s%sPrice%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-            // get price
-
+        while(!validAnswer){
+            System.out.printf("%s%sPrice%s: \n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
             try{
-                Vehicle newVehicle = new Vehicle(use the values gotten above to make new Vehicle here);
+                price = scanner.nextBigDecimal();
+                if(price.compareTo(BigDecimal.ZERO) == -1){
+                    System.out.println("Price must be positive");
+                    throw new RuntimeException();
+                }
                 validAnswer = true;
             }catch(Exception ex){
-                System.out.printf("\nINVALID NEW VEHICLE ENTRY\nExample Format:\n" +
-                        "VIN: 1G1AF1F57A7192174\n" +
-                        "Year: 2012\n" +
-                        "Make: Honda\n" +
-                        "Model: Civic\n" +
-                        "Vehicle Type: Car\n" +
-                        "Color: Blue\n" +
-                        "Odometer: 50575\n" +
-                        "Price: 36,075.00\n");
+                scanner.nextLine();
+                System.out.println("Please enter a valid dollar amount");
             }
-            dealership.addVehicle(newVehicle);
+        }
+
+        try {
+            newVehicle = new Vehicle(vin, year, make, model, vehicleType, color, odometer, price);
+        } catch (Exception ex) {
+            System.out.printf("\nINVALID NEW VEHICLE ENTRY\nExample Format:\n" +
+                    "VIN: 1G1AF1F57A7192174\n" +
+                    "Year: 2012\n" +
+                    "Make: Honda\n" +
+                    "Model: Civic\n" +
+                    "Vehicle Type: Car\n" +
+                    "Color: Blue\n" +
+                    "Odometer: 50575\n" +
+                    "Price: 36,075.00\n");
+        }
+        dealership.addVehicle(newVehicle);
+    }
+
+    // TODO: Ask the user to confirm before removing.
+    public void processRemoveVehicleRequest() {
+        boolean validAnswer = false;
+        String userInput = "";
+        Scanner scanner = new Scanner(System.in);
+        int vin;
+        int year;
+        Vehicle vehicleToRemove = null;
+        System.out.printf("%s%sRemoving Vehicle%s:\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+
+        while(!validAnswer){
+            System.out.printf("%s%sEnter vin%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+            userInput = scanner.nextLine();
+            validAnswer = validateInt(userInput);
+        }
+        vin = Integer.parseInt(userInput);
+        validAnswer = false;
+
+        while(!validAnswer){
+            System.out.printf("%s%sYear%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+            userInput = scanner.nextLine();
+            validAnswer = validateInt(userInput);
+        }
+        year = Integer.parseInt(userInput);
+
+        boolean inInventory = false;
+
+        for(Vehicle vehicle : dealership.getInventory()){
+            if(vehicle.getVin() == vin && vehicle.getYear() == year){
+                System.out.println("Vehicle removed successfully");
+                inInventory = true;
+                vehicleToRemove = vehicle;
+            }
+        }
+        dealership.removeVehicle(vehicleToRemove);
+
+        if(!inInventory){
+            System.out.println("No vehicle found");
         }
     }
 
-    public void processRemoveVehicleRequest() {
+    public void processSaleLeaseVehicleRequest(){
+        Scanner scanner = new Scanner(System.in);
+        boolean validAnswer = false;
+        boolean inInventory = false;
+        boolean financing = false;
+        String userInput = "";
+        String contractType = "";
+        String name = "";
+        String email = "";
+        int vin = 0;
+        int year = 0;
 
+        System.out.printf("\n%s%s%sWould you like to process a sale or lease?:%s\n" +
+                "%s1:%s Sale\n" +
+                "%s2:%s Lease\n" +
+                "%s3:%s Back\n------------------------------------------\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.GREEN, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET);
+        userInput = scanner.nextLine();
+
+        while(!validAnswer){
+            switch (userInput) {
+                case "1", "sale":
+                    System.out.printf("%sSale:%s\n", ColorCodes.BOLD, ColorCodes.RESET);
+                    contractType = "SALE";
+                    while(!validAnswer){
+                        System.out.printf("%s%sEnter the vehicles vin%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                        userInput = scanner.nextLine();
+                        validAnswer = validateInt(userInput);
+                    }
+                    vin = Integer.parseInt(userInput);
+                    validAnswer = false;
+
+                    while(!validAnswer){
+                        System.out.printf("%s%sEnter the vehicles year%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                        userInput = scanner.nextLine();
+                        validAnswer = validateInt(userInput);
+                    }
+                    year = Integer.parseInt(userInput);
+                    validAnswer = false;
+
+                    System.out.printf("%s%sEnter customers name:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                    name = scanner.nextLine().trim();
+
+                    System.out.printf("%s%sEnter customers email:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                    email = scanner.nextLine().trim();
+
+                    System.out.printf("%s%sIs the customer financing%s (yes/no):\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                    while(!validAnswer){
+                        userInput = scanner.nextLine().trim();
+                        if(userInput.equalsIgnoreCase("yes")){
+                            financing = true;
+                            validAnswer = true;
+                        }else if (userInput.equalsIgnoreCase("no")){
+                            financing = false;
+                            validAnswer = true;
+                        }else{
+                            System.out.println("Please enter yes or no:\n>");
+                        }
+                    }
+                    break;
+                case "2", "lease":
+                    contractType = "LEASE";
+                    System.out.printf("%sLease:%s\n", ColorCodes.BOLD, ColorCodes.RESET);
+                    while(!validAnswer){
+                        System.out.printf("%s%sEnter the vehicles vin%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                        userInput = scanner.nextLine();
+                        validAnswer = validateInt(userInput);
+                    }
+                    vin = Integer.parseInt(userInput);
+                    validAnswer = false;
+
+                    while(!validAnswer){
+                        System.out.printf("%s%sEnter the vehicles year%s:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                        userInput = scanner.nextLine();
+                        validAnswer = validateInt(userInput);
+                    }
+                    year = Integer.parseInt(userInput);
+
+                    System.out.printf("%s%sEnter customers name:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                    name = scanner.nextLine().trim();
+
+                    System.out.printf("%s%sEnter customers email:\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+                    email = scanner.nextLine().trim();
+
+                    validAnswer = true;
+                    break;
+                case "3", "back":
+                    System.out.println("Returning to menu...");
+                    return;
+                default:
+                    System.out.println("Please enter sale, lease, or back");
+                    break;
+            }
+
+            Vehicle contractedVehicle = null;
+            Contract newContract = null;
+            for(Vehicle vehicle : dealership.getInventory()){
+                if(vehicle.getVin() == vin && vehicle.getYear() == year){
+                    inInventory = true;
+                    contractedVehicle = vehicle;
+                }
+            }
+            if(!inInventory){
+                System.out.println("No vehicle found, please try again");
+            }else{
+                dealership.removeVehicle(contractedVehicle);
+                if(contractType.equalsIgnoreCase("sale")){
+                    newContract = new SalesContract(LocalDate.now(), name, email, contractedVehicle, financing);
+                }else{
+                    newContract = new LeaseContract(LocalDate.now(), name, email, contractedVehicle);
+                }
+                System.out.println("New contracted completed successfully");
+                dealership.addContract(newContract);
+            }
+        }
     }
 
     private void displayVehicles(List<Vehicle> vehicles){
@@ -318,7 +487,6 @@ public class UserInterface {
     }
 
     // TODO: Consolidate repetitive user input validation code above within the process methods
-    // TODO: Turn ValidateInput into an interface. Then a class for each input validation type implementing the validInput function which takes String userInput
     private boolean validateInt(String input) {
         boolean validAnswer = false;
         try{

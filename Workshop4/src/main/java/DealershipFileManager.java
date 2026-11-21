@@ -7,7 +7,6 @@ public class DealershipFileManager {
     public static List<Vehicle> readInventory() {
         List<Vehicle> inventory = new ArrayList<>();
         try {
-            // inventory holds the list of games we read from the videogame_product_inventory psv file
             FileReader fileReader = new FileReader("src/main/resources/inventory.psv");
             BufferedReader bufferedReader = new BufferedReader(fileReader);
             String row;
@@ -40,26 +39,39 @@ public class DealershipFileManager {
         return inventory;
     }
 
-    public static void writeToInventory(Vehicle vehicle){
+    public static void writeToInventory(List<Vehicle> vehicles){
+        String dealershipInfo = "";
+        try(BufferedReader reader = new BufferedReader(new FileReader("src/main/resources/inventory.psv"))){
+            String firstLine = reader.readLine();
+            if(firstLine != null){
+                dealershipInfo = firstLine;
+            }
+        }catch(IOException ex){
+            System.out.println("Error reading dealship info when writing to inventory");
+            ex.printStackTrace();
+            return;
+        }
+
         try{
-            FileWriter fileWriter = new FileWriter("src/main/resources/inventory.psv", true);
+            FileWriter fileWriter = new FileWriter("src/main/resources/inventory.psv", false);
             BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
-
-            String newLine = String.format("%d|%d|%s|%s|%s|%s|%d|%s",
-                    vehicle.getVin(),
-                    vehicle.getYear(),
-                    vehicle.getMake(),
-                    vehicle.getModel(),
-                    vehicle.getVehicleType(),
-                    vehicle.getColor(),
-                    vehicle.getOdometer(),
-                    vehicle.getPrice());
-
-
-            bufferedWriter.flush();
+            bufferedWriter.write(dealershipInfo);
             bufferedWriter.newLine();
-            bufferedWriter.write(newLine);
-            System.out.println("New transaction added to transaction.psv\n");
+            for(Vehicle vehicle : vehicles){
+                String newLine = String.format("%d|%d|%s|%s|%s|%s|%d|%s",
+                        vehicle.getVin(),
+                        vehicle.getYear(),
+                        vehicle.getMake(),
+                        vehicle.getModel(),
+                        vehicle.getVehicleType(),
+                        vehicle.getColor(),
+                        vehicle.getOdometer(),
+                        vehicle.getPrice());
+                bufferedWriter.flush();
+                bufferedWriter.write(newLine);
+                bufferedWriter.newLine();
+                // System.out.println("New vehicle added to inventory.psv\n");
+            }
 
             bufferedWriter.close();
             fileWriter.close();
@@ -97,10 +109,8 @@ public class DealershipFileManager {
         }
         return dealership;
     }
-    /*
+
     public static void saveDealership(Dealership dealership){
-        for(Vehicle vehicle : dealership.getInventory()){
-            writeToInventory(vehicle);
-        }
-    }*/
+        writeToInventory(dealership.getInventory());
+    }
 }

@@ -7,13 +7,13 @@ public class Dealership {
     private String address;
     private String phone;
     private ArrayList<Vehicle> inventory;
+    private ArrayList<Contract> contracts;
 
     public Dealership(String name, String address, String phone) {
         this.name = name;
         this.address = address;
         this.phone = phone;
     }
-
 
     public String getPhone() {
         return phone;
@@ -31,6 +31,10 @@ public class Dealership {
         this.inventory = new ArrayList<>(inventory);
     }
 
+    public void setContracts(List<Contract> contracts){ this.contracts = new ArrayList<>(contracts);}
+
+    public ArrayList<Contract> getContracts() { return contracts; }
+
     public String getName() {
         return name;
     }
@@ -41,27 +45,66 @@ public class Dealership {
 
 
     public List<Vehicle> getVehiclesByPrice(BigDecimal min, BigDecimal max) {
-        return null;
+        List<Vehicle> results = new ArrayList<>();
+        for(Vehicle vehicle : inventory){
+            if(vehicle.getPrice().compareTo(min) >= 0 && vehicle.getPrice().compareTo(max) <= 0){
+                results.add(vehicle);
+            }
+        }
+        return results;
     }
 
-    public List<Vehicle> getVehiclesByMakeModel(String make, String model){
-        return null;
+    public List<Vehicle> getVehiclesByMakeModel(String makeAndModel){
+        List<Vehicle> results = new ArrayList<>();
+        for (Vehicle vehicle : inventory) {
+            String combinedMakeModel = (vehicle.getMake() + " " + vehicle.getModel()).toLowerCase();
+            if (combinedMakeModel.contains(makeAndModel)) {
+                results.add(vehicle);
+            }else if(vehicle.getMake().toLowerCase().contains(makeAndModel) || vehicle.getModel().toLowerCase().contains(makeAndModel)){
+                results.add(vehicle);
+            }
+        }
+        return results;
     }
 
     public List<Vehicle> getVehiclesByYear(int min, int max){
-        return null;
+        List<Vehicle> results = new ArrayList<>();
+        for(Vehicle vehicle : inventory){
+            if(vehicle.getYear() >= min && vehicle.getYear() <= max){
+                results.add(vehicle);
+            }
+        }
+        return results;
     }
 
     public List<Vehicle> getVehiclesByColor(String color){
-        return null;
+        List<Vehicle> results = new ArrayList<>();
+        for(Vehicle vehicle : inventory){
+            if(vehicle.getColor().toLowerCase().contains(color)){
+                results.add(vehicle);
+            }
+        }
+        return results;
     }
 
     public List<Vehicle> getVehiclesByMileage(int min, int max){
-        return null;
+        List<Vehicle> results = new ArrayList<>();
+        for(Vehicle vehicle : inventory){
+            if(vehicle.getOdometer() >= min && vehicle.getOdometer() <= max){
+                results.add(vehicle);
+            }
+        }
+        return results;
     }
 
     public List<Vehicle> getVehiclesByType(String vehicleType){
-        return null;
+        List<Vehicle> results = new ArrayList<>();
+        for (Vehicle vehicle : inventory) {
+            if (vehicle.getVehicleType().toLowerCase().contains(vehicleType)) {
+                results.add(vehicle);
+            }
+        }
+        return results;
     }
 
     public List<Vehicle> getAllVehicles(){
@@ -74,5 +117,9 @@ public class Dealership {
 
     public void removeVehicle(Vehicle vehicle){
         inventory.remove(vehicle);
+    }
+
+    public void addContract(Contract contract){
+        contracts.add(contract);
     }
 }

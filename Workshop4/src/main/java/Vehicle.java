@@ -64,7 +64,6 @@ public class Vehicle {
     }
 
     public void printVehicleInfo(){
-        // TODO: Make this print like the table in Capstone1
         System.out.printf("\n%s%sVin%s: %-15s" +
                 "%s%sYear%s: %-15s" +
                 "%s%sMake%s: %-15s" +
