@@ -37,9 +37,9 @@ public class ContractDataManager {
                     BigDecimal recordingFee = new BigDecimal(brokenUpRow[13]);
                     BigDecimal processingFee = new BigDecimal(brokenUpRow[14]);
                     BigDecimal totalPrice = new BigDecimal(brokenUpRow[15]);
-                    String financeOption = brokenUpRow[16];
+                    boolean financeOption = Boolean.parseBoolean(brokenUpRow[16]);
                     BigDecimal monthlyPayment = new BigDecimal(brokenUpRow[17]);
-                    newContract = new SalesContract(date, name, email, new Vehicle(vin, year, make, model, vehicleType, color, odometer, vehiclePrice), (financeOption.equalsIgnoreCase("yes")));
+                    newContract = new SalesContract(date, name, email, new Vehicle(vin, year, make, model, vehicleType, color, odometer, vehiclePrice), financeOption);
                 }else{
                     BigDecimal expectedFinalValue = new BigDecimal(brokenUpRow[12]);
                     BigDecimal leaseFee = new BigDecimal(brokenUpRow[13]);
@@ -97,9 +97,9 @@ public class ContractDataManager {
                             ((SalesContract) contract).getSalesTax(),
                             ((SalesContract) contract).getRecordingFee(),
                             ((SalesContract) contract).getProcessingFee(),
-                            contract.getTotalPrice(),
+                            ((SalesContract) contract).getTotalPrice(),
                             ((SalesContract) contract).getFinancing(),
-                            contract.getMonthlyPayment());
+                            ((SalesContract) contract).getMonthlyPayment());
                     bufferedWriter.flush();
                     bufferedWriter.write(newLine);
                     bufferedWriter.newLine();
@@ -119,8 +119,8 @@ public class ContractDataManager {
                             contract.getVehicle().getPrice(),
                             ((LeaseContract) contract).getEndValue(),
                             ((LeaseContract) contract).getLeaseFee(),
-                            contract.getTotalPrice(),
-                            contract.getMonthlyPayment());
+                            ((LeaseContract) contract).getTotalPrice(),
+                            ((LeaseContract) contract).getMonthlyPayment());
                     bufferedWriter.flush();
                     bufferedWriter.write(newLine);
                     bufferedWriter.newLine();

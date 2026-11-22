@@ -8,8 +8,8 @@ public class SalesContract extends Contract{
     private BigDecimal salesTax = this.getVehicle().getPrice().multiply(new BigDecimal("0.05"));
     private BigDecimal recordingFee = new BigDecimal(100);
     private BigDecimal processingFee = (this.getVehicle().getPrice().compareTo(new BigDecimal(10000)) == -1 ? new BigDecimal(295) : new BigDecimal(495));
-    private BigDecimal annualRate = (this.getVehicle().getPrice().compareTo(new BigDecimal(10000)) == 1) ? new BigDecimal("0.0425") : new BigDecimal("0.0525");
-    private BigDecimal numMonths = (this.getVehicle().getPrice().compareTo(new BigDecimal(10000)) == 1) ? new BigDecimal(48) : new BigDecimal(24);
+    private BigDecimal annualRate = (this.getVehicle().getPrice().compareTo(new BigDecimal(10000)) >= 0) ? new BigDecimal("0.0425") : new BigDecimal("0.0525");
+    private BigDecimal numMonths = (this.getVehicle().getPrice().compareTo(new BigDecimal(10000)) >= 0) ? new BigDecimal(48) : new BigDecimal(24);
     private Boolean isFinancing;
 
     public SalesContract(LocalDate date, String name, String email, Vehicle vehicle, Boolean isFinancing) {

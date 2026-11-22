@@ -1,5 +1,5 @@
-SALE|2021-09-28|Fred Wyatt|fred@texas.com|10112|1993|Ford|Explorer|SUV|Red|525123|995.00|49.75|100.00|295.00|1439.75|NO|0.00
+SALE|2021-09-28|Fred Wyatt|fred@texas.com|10112|1993|Ford|Explorer|SUV|Red|525123|995.00|49.75|100.00|295.00|1439.75|true|0.00
 LEASE|2021-09-28|Charles Westly|Charles@texas.com|37846|2021|Chevrolet|Silverado|truck|Black|2750|31995.0|15997.5|2239.650|18237.150|538.43
-SALE|2026-11-21|Bob|Bob@gmail.com|1|1|1|1|1|1|1|1.0|0.050|100|295|396.050|false|0
-SALE|2026-11-21|Bob2|Bob2@gmail.com|1|1|1|1|1|1|1|1.0|0.050|100|295|396.050|false|0
-LEASE|2026-11-21|Bob3|Bob3@gmail.com|1|1|1|1|1|1|1|1|0.5|0.07|0.57|0.02
+SALE|2026-11-22|Bob|Bob@gmail.com|44507|2001|honda|civic|car|blue|50075|10000.0|500.000|100|495|11095.000|true|251.76
+SALE|2026-11-22|Meghan|Meghan@gmail.com|44508|2002|ford|ranger|truck|white|100575|5000.0|250.000|100|295|5645.000|true|248.29
+SALE|2026-11-22|Ana|Ana@gmail.com|44509|2003|toyota|tocoma|truck|red|200212|20000|1000.00|100|495|21595.00|false|0
