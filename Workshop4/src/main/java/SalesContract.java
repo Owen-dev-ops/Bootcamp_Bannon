@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class SalesContract extends Contract{
-    private BigDecimal salesTax = this.getVehicle().getPrice().multiply(new BigDecimal("0.05"));
+    private BigDecimal salesTax = this.getVehicle().getPrice().multiply(new BigDecimal("0.05")).setScale(2, RoundingMode.HALF_UP);
     private BigDecimal recordingFee = new BigDecimal(100);
     private BigDecimal processingFee = (this.getVehicle().getPrice().compareTo(new BigDecimal(10000)) == -1 ? new BigDecimal(295) : new BigDecimal(495));
     private BigDecimal annualRate = (this.getVehicle().getPrice().compareTo(new BigDecimal(10000)) >= 0) ? new BigDecimal("0.0425") : new BigDecimal("0.0525");

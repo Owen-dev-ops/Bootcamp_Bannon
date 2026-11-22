@@ -5,8 +5,8 @@ import java.time.LocalDate;
 
 
 public class LeaseContract extends Contract{
-    private BigDecimal endValue = this.getVehicle().getPrice().divide(new BigDecimal(2));
-    private BigDecimal leaseFee = this.getVehicle().getPrice().multiply(new BigDecimal("0.07"));
+    private BigDecimal endValue = this.getVehicle().getPrice().divide(BigDecimal.valueOf(2)).setScale(2, RoundingMode.HALF_UP);
+    private BigDecimal leaseFee = this.getVehicle().getPrice().multiply(new BigDecimal("0.07")).setScale(2, RoundingMode.HALF_UP);
     private BigDecimal rate = new BigDecimal("0.04");
     private BigDecimal numMonths = new BigDecimal(36);
 
