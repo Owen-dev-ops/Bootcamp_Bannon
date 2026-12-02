@@ -1,8 +1,8 @@
 import java.time.LocalDateTime;
 
 public class Receipt {
-    private Order order;
-    private LocalDateTime localDateTime;
+    private final Order order;
+    private final LocalDateTime localDateTime;
 
     public Receipt(Order order, LocalDateTime localDateTime) {
         this.order = order;
@@ -18,6 +18,10 @@ public class Receipt {
     }
 
     public void printReceipt(){
-
+        // print date at top
+        System.out.printf("%s\n", localDateTime);
+        System.out.printf("%s\n", order.getOrderNum());
+        System.out.println(order.getMenuItems().stream().filter(x -> !x.getName().equalsIgnoreCase("")).toList());
+        System.out.printf("%s\n", order.getOrderTotal());
     }
 }

@@ -47,11 +47,7 @@ public class UserInterface {
     }
 
     public void displayOrderingMenu() {
-
-    }
-
-    public void processNewOrder() {
-
+        orderNum = ui.deli.newOrder();
     }
 
     public void processAddSandwich(int orderNum) {
@@ -68,6 +64,10 @@ public class UserInterface {
 
     public void processCheckout(int orderNum) {
 
+
+
+        // if enough make sure to remove order after printing the receipt info. Only clear the order from orders
+        // once the payment is verified to be enough
     }
 
     public void processRemoveItem(int orderNum) {

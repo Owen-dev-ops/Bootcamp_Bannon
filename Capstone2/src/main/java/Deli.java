@@ -1,3 +1,4 @@
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class Deli {
@@ -38,14 +39,30 @@ public class Deli {
     }
 
     public int newOrder(){
-        return 0;
+        Order newOrder = new Order(orders.size() + 1);
+        orders.add(newOrder);
+        return orders.size();
     }
 
-    public Order updateOrder(int orderNum, String updateType, MenuItem menuitem){
-        return null;
+    public void updateOrder(int orderNum, String updateType, MenuItem menuItem){
+        if(updateType.equalsIgnoreCase("add")){
+            orders.stream().filter(x -> x.getOrderNum() == orderNum)
+                    .findFirst()
+                    .ifPresent(order -> order.getMenuItems().add(menuItem));
+        }else if(updateType.equalsIgnoreCase("remove")){
+            orders.stream().filter(x -> x.getOrderNum() == orderNum)
+                    .findFirst()
+                    .ifPresent(order -> order.getMenuItems().remove(menuItem));
+        }else if(updateType.equalsIgnoreCase("cancel")){
+            orders.remove(orderNum);
+        }
+        // TODO: Add logic to allow user to edit their current order without having to remove the item and re-enter it
     }
 
     public Receipt completeOrder(int orderNum){
-        return null;
+        LocalDateTime localDateTime = LocalDateTime.now();
+        Receipt newReceipt = new Receipt(orders.get(orderNum), localDateTime);
+        receipts.add(newReceipt);
+        return newReceipt;
     }
 }
