@@ -14,6 +14,6 @@ public class Chips extends MenuItem{
 
     @Override
     public BigDecimal getCost(){
-        return null;
+        return BigDecimal.valueOf(1.50);
     }
 }
