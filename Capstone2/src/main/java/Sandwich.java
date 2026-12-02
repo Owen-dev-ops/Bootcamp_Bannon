@@ -31,7 +31,16 @@ public class Sandwich extends MenuItem{
     }
 
     @Override
-    public BigDecimal calculateCost(){
-        return null;
+    public BigDecimal getCost(){
+        BigDecimal baseCost = BigDecimal.ZERO;
+        if(size.equalsIgnoreCase("small")){
+            baseCost = BigDecimal.valueOf(5.50);
+        }else if(size.equalsIgnoreCase("medium")){
+            baseCost = BigDecimal.valueOf(7);
+        }else if(size.equalsIgnoreCase("large")){
+            baseCost = BigDecimal.valueOf(8.50);
+        }
+
+        return toppingsList.getToppingsCost(size).add(baseCost);
     }
 }

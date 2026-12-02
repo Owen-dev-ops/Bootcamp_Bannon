@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class Order {
     private int orderNum;
     private List<MenuItem> menuItems;

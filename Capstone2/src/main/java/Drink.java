@@ -19,7 +19,7 @@ public class Drink extends MenuItem{
     }
 
     @Override
-    public BigDecimal calculateCost(){
+    public BigDecimal getCost(){
         return null;
     }
 }

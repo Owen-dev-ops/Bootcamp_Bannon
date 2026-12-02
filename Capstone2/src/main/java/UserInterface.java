@@ -1,5 +1,7 @@
 import Helpers.ColorCodes;
 
+import java.util.Scanner;
+/*
 public class UserInterface {
     private Deli deli;
 
@@ -19,7 +21,29 @@ public class UserInterface {
     }
 
     public void displayMainMenu(){
+        System.out.printf("\n%s%s%sStart a new order?:%s\n" +
+                "%s1:%s Start new order\n" +
+                "%s99:%s Exit\n------------------------------------------\n>", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.GREEN, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET, ColorCodes.YELLOW, ColorCodes.RESET);
 
+        Scanner scanner = new Scanner(System.in);
+        String userInput = scanner.nextLine();
+
+        switch (userInput){
+            case "1", "start", "new-order", "start new order", "start-new-order":
+                boolean validAnswer = false;
+                while(!validAnswer){
+                    displayOrderingMenu();
+                    // validAnswer = something returned from displayOrderMenu()
+                }
+                break;
+            case "2", "exit":
+                DeliFileManager.saveReceipts(deli);
+                System.exit(0);
+                break;
+            default:
+                System.out.println("Invalid command");
+                break;
+        }
     }
 
     public void displayOrderingMenu() {
@@ -58,3 +82,4 @@ public class UserInterface {
 
     }
 }
+*/

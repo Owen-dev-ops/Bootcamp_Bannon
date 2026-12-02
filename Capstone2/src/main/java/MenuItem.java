@@ -6,7 +6,6 @@ public abstract class MenuItem {
 
     public MenuItem(String name) {
         this.name = name;
-        this.cost = calculateCost();
     }
 
     public String getName() {
@@ -16,6 +15,4 @@ public abstract class MenuItem {
     public BigDecimal getCost() {
         return cost;
     }
-
-    public abstract BigDecimal calculateCost();
 }
