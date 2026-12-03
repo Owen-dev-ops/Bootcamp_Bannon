@@ -17,11 +17,13 @@ public class Receipt {
         return localDateTime;
     }
 
-    public void printReceipt(){
-        // print date at top
-        System.out.printf("%s\n", localDateTime);
-        System.out.printf("%s\n", order.getOrderNum());
-        System.out.println(order.getMenuItems().stream().filter(x -> !x.getName().equalsIgnoreCase("")).toList());
-        System.out.printf("%s\n", order.getOrderTotal());
+    public String printReceipt(){
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== RECEIPT ===\n");
+        sb.append(localDateTime).append("\n");
+        sb.append(order.getOrderNum()).append("\n");
+        sb.append(order.getMenuItems().stream().filter(x -> !x.getName().equalsIgnoreCase("")).toList()).append("\n");
+        sb.append(order.getOrderTotal());
+        return sb.toString();
     }
 }

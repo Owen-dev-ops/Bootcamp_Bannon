@@ -1,7 +1,7 @@
 import Helpers.ColorCodes;
 
 import java.util.Scanner;
-/*
+
 public class UserInterface {
     private Deli deli;
 
@@ -11,7 +11,6 @@ public class UserInterface {
 
     public static void run(){
         UserInterface ui = new UserInterface(DeliFileManager.getDeli());
-        ui.deli.setReceipts(DeliFileManager.readReceipts());
 
         System.out.printf("%s%sWelcome!%s%s\n", ColorCodes.BOLD, ColorCodes.GREEN, ColorCodes.RESET);
 
@@ -82,4 +81,3 @@ public class UserInterface {
 
     }
 }
-*/

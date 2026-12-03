@@ -34,10 +34,6 @@ public class Deli {
         return receipts;
     }
 
-    public void setReceipts(List<Receipt> receipts){
-        this.receipts = receipts;
-    }
-
     public int newOrder(){
         Order newOrder = new Order(orders.size() + 1);
         orders.add(newOrder);
