@@ -2,3 +2,4 @@ Corner Slicers Deli|48 Maple Ave, Springfield, IL 62704|217-555-0142
 Receipt|Date|Order Number|Menu Items|Price
 === RECEIPT ===|2026-12-03T21:13:22.285429400|1|[Chips{Name: test flavor='dill pickle'}]|1.5
 === RECEIPT ===|2026-12-03T21:14:42.469102600|1|[Chips{Name: anotherTest flavor='salt and vinegar'}, Chips{Name: bob flavor='plain potatoe'}, Drink{Name: bob size='small', flavor='coke'}]|5.0
+=== RECEIPT ===|2026-12-03T21:24:38.863037500|1|[Sandwich: Name: Billybob Toppings List: Toppings{toppings=[salami, ham, bacon, provolone, lettuce, mayo, pickles]}, Bread:' rye', Is Toasted?: false, Size:' large'}]|16.75

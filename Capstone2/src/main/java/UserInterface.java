@@ -108,7 +108,7 @@ public class UserInterface {
         System.out.printf("\n%s================ Sandwich Menu ================%s\n\n", ColorCodes.BOLD, ColorCodes.RESET);
 
         System.out.printf("%s%sSizes:%s small \"4\" | medium \"8\" | large \"12\"\n\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
-        System.out.printf("Base Sandwich Prices:\n Small: $5.50 | Medium: $7.00 | Large: $8.50\n");
+        System.out.printf("%sBase Sandwich Prices:\nSmall: $5.50 | Medium: $7.00 | Large: $8.50%s\n\n", ColorCodes.YELLOW, ColorCodes.RESET);
 
         System.out.printf("%s%sBread:%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         System.out.println("white | wheat | rye | wrap\n");
@@ -116,17 +116,17 @@ public class UserInterface {
         System.out.printf("%s%sMeats%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         System.out.println(Toppings.getListOfValidMeats().stream().filter(x -> !x.equalsIgnoreCase(""))
                 .collect(Collectors.joining(" | ")));
-        System.out.printf("Small: $1.00, $0.50 for extra | Medium: $2.00, $1.00 for extra | Large: $3.00, $1.50 for extra\n");
+        System.out.printf("%sSmall: $1.00, $0.50 for extra | Medium: $2.00, $1.00 for extra | Large: $3.00, $1.50 for extra%s\n", ColorCodes.YELLOW, ColorCodes.RESET);
 
         System.out.printf("\n%s%sCheeses%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         System.out.println(Toppings.getListOfValidCheeses().stream().filter(x -> !x.equalsIgnoreCase(""))
                 .collect(Collectors.joining(" | ")));
-        System.out.printf("Small: $0.75, $0.30 for extra | Medium: $1.50, $0.60 for extra | Large: $2.25, $0.90 for extra\n");
+        System.out.printf("%sSmall: $0.75, $0.30 for extra | Medium: $1.50, $0.60 for extra | Large: $2.25, $0.90 for extra%s\n", ColorCodes.YELLOW, ColorCodes.RESET);
 
         System.out.printf("\n%s%sOther Toppings%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         System.out.println(Toppings.getListOfValidOtherToppings().stream().filter(x -> !x.equalsIgnoreCase(""))
                 .collect(Collectors.joining(" | ")));
-        System.out.println("Included");
+        System.out.printf("%sIncluded%s\n", ColorCodes.YELLOW, ColorCodes.RESET);
 
         Scanner scanner = new Scanner(System.in);
         System.out.print("\nPlease enter the name of the person the sandwich is for:\n>");
@@ -222,7 +222,7 @@ public class UserInterface {
         System.out.printf("%s%sFlavors:%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         System.out.println("coke | dr. pepper | sprite | 7up | bottled water \n");
 
-        System.out.printf("Small: $2.00 | Medium: $2.50 | Large: $3.00 \n");
+        System.out.printf("%sSmall: $2.00 | Medium: $2.50 | Large: $3.00 %s\n", ColorCodes.YELLOW, ColorCodes.RESET);
 
         Scanner scanner = new Scanner(System.in);
         System.out.print("\nPlease enter the name of the person the drink is for:\n>");
@@ -273,7 +273,7 @@ public class UserInterface {
         System.out.printf("%s%sFlavors:%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         System.out.println("plain potatoe | dill pickle | hot and spicy | bbq | salt and vinegar \n");
 
-        System.out.printf("$1.50\n");
+        System.out.printf("%s$1.50%s\n", ColorCodes.YELLOW, ColorCodes.RESET);
 
         Scanner scanner = new Scanner(System.in);
         System.out.print("\nPlease enter the name of the person the chips are for:\n>");
