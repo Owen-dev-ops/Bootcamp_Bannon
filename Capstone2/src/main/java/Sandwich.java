@@ -43,4 +43,15 @@ public class Sandwich extends MenuItem{
 
         return toppingsList.getToppingsCost(size).add(baseCost);
     }
+
+    @Override
+    public String toString() {
+        return "Sandwich: " +
+                "Name: " + getName() +
+                " Toppings List: " + toppingsList +
+                ", Bread:' " + bread + '\'' +
+                ", Is Toasted?: " + isToasted +
+                ", Size:' " + size + '\'' +
+                '}';
+    }
 }

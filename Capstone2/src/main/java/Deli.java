@@ -1,12 +1,13 @@
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Deli {
     private String name;
     private String address;
     private String phone;
-    private List<Order> orders;
-    private List<Receipt> receipts;
+    private List<Order> orders = new ArrayList<>();
+    private List<Receipt> receipts = new ArrayList<>();
 
     public Deli(String name, String address, String phone) {
         this.name = name;
@@ -50,14 +51,14 @@ public class Deli {
                     .findFirst()
                     .ifPresent(order -> order.getMenuItems().remove(menuItem));
         }else if(updateType.equalsIgnoreCase("cancel")){
-            orders.remove(orderNum);
+            orders.removeIf(o -> o.getOrderNum() == orderNum);
         }
         // TODO: Add logic to allow user to edit their current order without having to remove the item and re-enter it
     }
 
     public Receipt completeOrder(int orderNum){
         LocalDateTime localDateTime = LocalDateTime.now();
-        Receipt newReceipt = new Receipt(orders.get(orderNum), localDateTime);
+        Receipt newReceipt = new Receipt(orders.stream().filter(x -> x.getOrderNum() == orderNum).findFirst().orElseThrow(), localDateTime);
         receipts.add(newReceipt);
         return newReceipt;
     }

@@ -30,4 +30,12 @@ public class Drink extends MenuItem{
         }
         return baseCost;
     }
+
+    @Override
+    public String toString() {
+        return "Drink{" +
+                "size='" + size + '\'' +
+                ", flavor='" + flavor + '\'' +
+                '}';
+    }
 }

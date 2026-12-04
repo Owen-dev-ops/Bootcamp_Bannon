@@ -16,4 +16,11 @@ public class Chips extends MenuItem{
     public BigDecimal getCost(){
         return BigDecimal.valueOf(1.50);
     }
+
+    @Override
+    public String toString() {
+        return "Chips{" +
+                "flavor='" + flavor + '\'' +
+                '}';
+    }
 }

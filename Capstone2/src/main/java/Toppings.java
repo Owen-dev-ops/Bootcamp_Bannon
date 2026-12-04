@@ -11,10 +11,49 @@ public class Toppings {
         this.toppings = toppings;
     }
 
+    public List<String> getToppings() {
+        return toppings;
+    }
+
+    public static List<String> getListOfValidMeats() {
+        return listOfValidMeats;
+    }
+
+    public static List<String> getListOfValidCheeses() {
+        return listOfValidCheeses;
+    }
+
+    public static List<String> getListOfValidOtherToppings() {
+        return listOfValidOtherToppings;
+    }
+
+    public boolean isValidMeat(String topping){
+        if(!listOfValidMeats.contains(topping)){
+            return false;
+        }else{
+            return true;
+        }
+    }
+
+    public boolean isValidCheese(String topping){
+        if(!listOfValidCheeses.contains(topping)){
+            return false;
+        }else{
+            return true;
+        }
+    }
+
+    public boolean isValidOther(String topping){
+        if(!listOfValidOtherToppings.contains(topping)){
+            return false;
+        }else{
+            return true;
+        }
+    }
+
     public BigDecimal getToppingsCost(String size){
         var listOfMeats = toppings.stream().filter(listOfValidMeats::contains).toList();
         var listOfCheeses = toppings.stream().filter(listOfValidCheeses::contains).toList();
-        var listOfOtherToppings = toppings.stream().filter(listOfValidOtherToppings::contains).toList();
 
         BigDecimal meatCost = BigDecimal.ZERO;
         BigDecimal cheeseCost = BigDecimal.ZERO;
@@ -73,8 +112,13 @@ public class Toppings {
                 cheeseCost = cheeseCost.add(BigDecimal.valueOf(listOfCheeses.size() - 1).multiply(BigDecimal.valueOf(0.90)));
             }
         }
-
-        // add and return total
         return meatCost.add(cheeseCost);
+    }
+
+    @Override
+    public String toString() {
+        return "Toppings{" +
+                "toppings=" + toppings +
+                '}';
     }
 }

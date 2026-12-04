@@ -15,4 +15,12 @@ public abstract class MenuItem {
     public BigDecimal getCost() {
         return cost;
     }
+
+    @Override
+    public String toString() {
+        return "MenuItem{" +
+                "name='" + name + '\'' +
+                ", cost=" + cost +
+                '}';
+    }
 }
