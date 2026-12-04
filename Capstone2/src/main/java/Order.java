@@ -40,7 +40,7 @@ public class Order {
         sb.append("=== Cart ===\n");
         sb.append("Order Number: ").append(orderNum).append("\n");
         sb.append("Order Info: ").append(this.getMenuItems().stream().filter(x -> !x.getName().equalsIgnoreCase("")).toList()).append("\n");
-        sb.append("Order Total: ").append(this.getOrderTotal());
+        sb.append("Order Total: $").append(this.getOrderTotal());
         return sb.toString();
     }
 

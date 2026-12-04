@@ -34,9 +34,7 @@ public class DeliFileManager {
             BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
 
             for(Receipt receipt : receipts){
-                String newLine = String.format("%s|",
-                        receipt.getLocalDateTime());
-                newLine = newLine + receipt.printReceipt();
+                String newLine = receipt.printReceipt();
                 bufferedWriter.flush();
                 bufferedWriter.write(newLine);
                 bufferedWriter.newLine();

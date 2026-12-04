@@ -1,5 +1,6 @@
 import Helpers.ColorCodes;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -76,8 +77,13 @@ public class UserInterface {
                 processAddChips(orderNum);
                 break;
             case "4":
-                processCheckout(orderNum);
-                return true;
+                boolean paymentVerified = false;
+                paymentVerified = processCheckout(orderNum);
+                if(paymentVerified){
+                    return true;
+                }else{
+                    break;
+                }
             case "5":
                 processRemoveItem(orderNum);
                 break;
@@ -102,6 +108,7 @@ public class UserInterface {
         System.out.printf("\n%s================ Sandwich Menu ================%s\n\n", ColorCodes.BOLD, ColorCodes.RESET);
 
         System.out.printf("%s%sSizes:%s small \"4\" | medium \"8\" | large \"12\"\n\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        System.out.printf("Base Sandwich Prices:\n Small: $5.50 | Medium: $7.00 | Large: $8.50\n");
 
         System.out.printf("%s%sBread:%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
         System.out.println("white | wheat | rye | wrap\n");
@@ -297,12 +304,48 @@ public class UserInterface {
         System.out.println("Chips added successfully, what would you like to do next?");
     }
 
-    public void processCheckout(int orderNum) {
+    public boolean processCheckout(int orderNum) {
+        Receipt newReceipt = deli.completeOrder(orderNum);
+        if(newReceipt.getOrder().getOrderTotal().compareTo(BigDecimal.ZERO) <= 0){
+            System.out.println("Please add items to your order first");
+            return false;
+        }
 
+        processPrintOrder(orderNum);
+        System.out.printf("\n%sPlease enter payment amount:%s\n", ColorCodes.BOLD, ColorCodes.RESET);
+        Scanner scanner = new Scanner(System.in);
+        BigDecimal payment = new BigDecimal(0);
+        while(true){
+            System.out.print(">");
+            try{
+                payment = scanner.nextBigDecimal();
+                break;
+            }catch(Exception ex){
+                scanner.next();
+                System.out.println("Please enter a valid dollar amount:");
+            }
+        }
 
-
-        // if enough make sure to remove order after printing the receipt info. Only clear the order from orders
-        // once the payment is verified to be enough
+        if(newReceipt.getOrder().getOrderTotal().compareTo(payment) == 0){
+            System.out.println("Change: $0.00");
+            System.out.println("Order success, your order will be ready shortly :)");
+            System.out.printf(newReceipt.printReceipt());
+            deli.getReceipts().add(newReceipt);
+            deli.getOrders().removeIf(x -> x.getOrderNum() == orderNum);
+            return true;
+        }else if(newReceipt.getOrder().getOrderTotal().compareTo(payment) < 0){
+            System.out.printf("Change: $%.2f", payment.subtract(newReceipt.getOrder().getOrderTotal()));
+            System.out.println("\nOrder success, your order will be ready shortly :)");
+            System.out.printf(newReceipt.printReceipt());
+            deli.getReceipts().add(newReceipt);
+            deli.getOrders().removeIf(x -> x.getOrderNum() == orderNum);
+            return true;
+        }else if(newReceipt.getOrder().getOrderTotal().compareTo(payment) > 0){
+            System.out.printf("Short: $%.2f\n", newReceipt.getOrder().getOrderTotal().subtract(payment));
+            System.out.println("Please modify order or attempt a different payment method");
+            return false;
+        }
+        return false;
     }
 
     public void processRemoveItem(int orderNum) {

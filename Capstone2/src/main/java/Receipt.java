@@ -19,10 +19,10 @@ public class Receipt {
 
     public String printReceipt(){
         StringBuilder sb = new StringBuilder();
-        sb.append("=== RECEIPT ===\n");
-        sb.append(localDateTime).append("\n");
-        sb.append(order.getOrderNum()).append("\n");
-        sb.append(order.getMenuItems().stream().filter(x -> !x.getName().equalsIgnoreCase("")).toList()).append("\n");
+        sb.append("=== RECEIPT ===").append("|");
+        sb.append(localDateTime).append("|");
+        sb.append(order.getOrderNum()).append("|");
+        sb.append(order.getMenuItems().stream().filter(x -> !x.getName().equalsIgnoreCase("")).toList()).append("|");
         sb.append(order.getOrderTotal());
         return sb.toString();
     }

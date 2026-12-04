@@ -58,8 +58,6 @@ public class Deli {
 
     public Receipt completeOrder(int orderNum){
         LocalDateTime localDateTime = LocalDateTime.now();
-        Receipt newReceipt = new Receipt(orders.stream().filter(x -> x.getOrderNum() == orderNum).findFirst().orElseThrow(), localDateTime);
-        receipts.add(newReceipt);
-        return newReceipt;
+        return new Receipt(orders.stream().filter(x -> x.getOrderNum() == orderNum).findFirst().orElseThrow(), localDateTime);
     }
 }
