@@ -20,7 +20,8 @@ public class Chips extends MenuItem{
     @Override
     public String toString() {
         return "Chips{" +
-                "flavor='" + flavor + '\'' +
+                "Name: " + getName() +
+                " flavor='" + flavor + '\'' +
                 '}';
     }
 }

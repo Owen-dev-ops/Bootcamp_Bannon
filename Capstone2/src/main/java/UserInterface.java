@@ -99,7 +99,7 @@ public class UserInterface {
     }
 
     public void processAddSandwich(int orderNum) {
-        System.out.printf("\n%s================Menu================%s\n\n", ColorCodes.BOLD, ColorCodes.RESET);
+        System.out.printf("\n%s================ Sandwich Menu ================%s\n\n", ColorCodes.BOLD, ColorCodes.RESET);
 
         System.out.printf("%s%sSizes:%s small \"4\" | medium \"8\" | large \"12\"\n\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
 
@@ -122,7 +122,7 @@ public class UserInterface {
         System.out.println("Included");
 
         Scanner scanner = new Scanner(System.in);
-        System.out.print("\nPlease enter the name for the order:\n>");
+        System.out.print("\nPlease enter the name of the person the sandwich is for:\n>");
         String orderName = scanner.nextLine().trim();
 
         String size = "";
@@ -208,11 +208,93 @@ public class UserInterface {
     }
 
     public void processAddDrink(int orderNum) {
+        System.out.printf("\n%s================ Drink Menu ================%s\n\n", ColorCodes.BOLD, ColorCodes.RESET);
 
+        System.out.printf("%s%sSizes:%s small | medium | large \n\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+
+        System.out.printf("%s%sFlavors:%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        System.out.println("coke | dr. pepper | sprite | 7up | bottled water \n");
+
+        System.out.printf("Small: $2.00 | Medium: $2.50 | Large: $3.00 \n");
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("\nPlease enter the name of the person the drink is for:\n>");
+        String orderName = scanner.nextLine().trim();
+
+        String size = "";
+        while(true){
+            System.out.print("Please enter the size you would like:\n>");
+            size = scanner.nextLine().toLowerCase().trim();
+            if(size.equalsIgnoreCase("small")){
+                break;
+            }else if(size.equalsIgnoreCase("medium")){
+                break;
+            }else if(size.equalsIgnoreCase("large")) {
+                break;
+            }
+            System.out.print("Please enter 'small', 'medium', or 'large':\n");
+        }
+
+        String flavor = "";
+        while(true){
+            System.out.print("Please enter the flavor you would like:\n>");
+            flavor = scanner.nextLine().toLowerCase().trim();
+            if(flavor.equalsIgnoreCase("coke")){
+                break;
+            }else if(flavor.equalsIgnoreCase("dr. pepper")){
+                break;
+            }else if(flavor.equalsIgnoreCase("sprite")) {
+                break;
+            }else if(flavor.equalsIgnoreCase("7up")) {
+                break;
+            }else if(flavor.equalsIgnoreCase("bottled water")) {
+                break;
+            }
+            System.out.print("Please enter a valid flavor:\n");
+        }
+
+        Drink newDrink = new Drink(orderName, size, flavor);
+
+        deli.updateOrder(orderNum, "add", newDrink);
+
+        System.out.println("New drink added successfully, what would you like to do next?");
     }
 
     public void processAddChips(int orderNum) {
+        System.out.printf("\n%s================ Chips Menu ================%s\n\n", ColorCodes.BOLD, ColorCodes.RESET);
 
+        System.out.printf("%s%sFlavors:%s\n", ColorCodes.BOLD, ColorCodes.UNDERLINE, ColorCodes.RESET);
+        System.out.println("plain potatoe | dill pickle | hot and spicy | bbq | salt and vinegar \n");
+
+        System.out.printf("$1.50\n");
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("\nPlease enter the name of the person the chips are for:\n>");
+        String orderName = scanner.nextLine().trim();
+
+        String flavor = "";
+        while(true){
+            System.out.print("Please enter the flavor you would like:\n>");
+            flavor = scanner.nextLine().toLowerCase().trim();
+            if(flavor.equalsIgnoreCase("plain potatoe")){
+                break;
+            }else if(flavor.equalsIgnoreCase("dill pickle")){
+                break;
+            }else if(flavor.equalsIgnoreCase("hot and spicy")) {
+                break;
+            }else if(flavor.equalsIgnoreCase("bbq")) {
+                break;
+            }else if(flavor.equalsIgnoreCase("salt and vinegar")) {
+                break;
+            }
+            System.out.print("Please enter a valid flavor:\n");
+        }
+
+        Chips newChips = new Chips(orderName, flavor);
+
+        deli.updateOrder(orderNum, "add", newChips);
+
+        System.out.println("Chips added successfully, what would you like to do next?");
     }
 
     public void processCheckout(int orderNum) {
@@ -224,7 +306,12 @@ public class UserInterface {
     }
 
     public void processRemoveItem(int orderNum) {
-
+        System.out.print("Please enter the persons name who's items you'd like to remove:\n>");
+        Scanner scanner = new Scanner(System.in);
+        String name = scanner.nextLine().toLowerCase().trim();
+        deli.getOrders().stream().filter(x -> x.getOrderNum() == orderNum)
+                .findFirst().orElseThrow().getMenuItems().removeIf(x -> x.getName().equalsIgnoreCase(name));
+        System.out.println("Items removed successfully");
     }
 
     public void processEditItem(int orderNum) {

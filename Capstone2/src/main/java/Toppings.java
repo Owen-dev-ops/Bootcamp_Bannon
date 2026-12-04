@@ -5,7 +5,7 @@ public class Toppings {
     private List<String> toppings;
     private static final List<String> listOfValidMeats = List.of("steak", "ham", "salami", "roastbeef", "chicken", "bacon");
     private static final List<String> listOfValidCheeses = List.of("american", "provolone", "cheddar", "swiss");
-    private static final List<String> listOfValidOtherToppings = List.of("lettuce", "peppers", "onions", "tomatoes", "jalapenos", "cucumbers", "pickles", "guacamole", "mushrooms", "mayo", "mustard", "ketchup", "italian", "thousandisland", "vinaigrette", "aujus", "sauce");
+    private static final List<String> listOfValidOtherToppings = List.of("lettuce", "peppers", "onions", "tomatoes", "jalapenos", "cucumbers", "pickles", "guacamole", "mushrooms", "mayo", "mustard", "ketchup", "italian", "thousand island", "vinaigrette", "au jus", "sauce");
 
     public Toppings(List<String> toppings) {
         this.toppings = toppings;
