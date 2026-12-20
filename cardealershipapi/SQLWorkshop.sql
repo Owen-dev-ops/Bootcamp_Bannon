@@ -127,39 +127,4 @@ VALUES('1', '44901', '2026-12-02', 'Kevin Malinowski', 3987.15, 3497.50, 489.65,
 
 -- Get all dealerships
 SELECT * FROM dealerships;
-
--- Find all vehicles for a specific dealership
-SELECT d.DealershipID, v.Vin, v.Year, v.Make, v.Model, v.VehicleType, v.Color, v.Odometer, v.SalePrice, v.Sold
-FROM dealerships d   
-JOIN vehicles v ON d.DealershipID = v.DealershipID
-WHERE d.DealershipID = 1;
-
--- Find a car by VIN
-SELECT *
-FROM vehicles
-WHERE Vin = 36407;
-
--- Find the dealership where a certain car is located, by VIN
-SELECT * 
-FROM dealerships 
-WHERE DealershipID = (SELECT DealershipID 
-                      FROM vehicles
-                      WHERE Vin = 36407);
-
--- Find all Dealerships that have a certain car type (i.e. Red Ford Mustang)
-SELECT d.DealershipID, d.Name, d.Address, d.Phone, v.Vin, v.Year, v.Make, v.Model, v.VehicleType, v.Color, v.Odometer, v.SalePrice, v.Sold
-FROM dealerships d
-JOIN vehicles v on d.DealershipID = v.DealershipID
-WHERE v.color = 'Green' && v.Make = 'Jeep' && v.Model = 'Wrangler';
-
--- Get all sales information for a specific dealer for a specific date range
-SELECT d.DealershipID, d.Name, d.Address, d.Phone, 'Sale' AS ContractType, sc.SalesContractID AS ContractID, sc.ContractDate, sc.Vin, sc.CustomerName, sc.TotalPrice, sc.SalesTax, sc.RecordingFee, sc.ProcessingFee, sc.MonthlyPayment, sc.AnnualRate, sc.NumMonths, sc.isFinancing, NULL AS EndValue, NULL AS LeaseFee
-FROM dealerships d
-JOIN sales_contracts sc on d.DealershipID = sc.DealershipID
-WHERE d.DealershipID = 1 && sc.ContractDate BETWEEN '2025-01-01' AND '2026-12-31'
-UNION ALL
-SELECT d.DealershipID, d.Name, d.Address, d.Phone, 'Lease' AS ContractType, lc.LeaseContractID, lc.ContractDate, lc.Vin, lc.CustomerName, lc.TotalPrice, NULL, NULL, NULL, lc.MonthlyPayment, lc.AnnualRate, lc.NumMonths, NULL, lc.EndValue, lc.LeaseFee
-FROM dealerships d
-JOIN lease_contracts lc on d.DealershipID = lc.DealershipID
-WHERE d.DealershipID = 1 && lc.ContractDate BETWEEN '2025-01-01' AND '2026-12-31';
 */
