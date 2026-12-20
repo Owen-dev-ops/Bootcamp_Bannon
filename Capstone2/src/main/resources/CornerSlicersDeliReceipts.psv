@@ -3,3 +3,6 @@ Receipt|Date|Order Number|Menu Items|Price
 === RECEIPT ===|2026-12-03T21:13:22.285429400|1|[Chips{Name: test flavor='dill pickle'}]|1.5
 === RECEIPT ===|2026-12-03T21:14:42.469102600|1|[Chips{Name: anotherTest flavor='salt and vinegar'}, Chips{Name: bob flavor='plain potatoe'}, Drink{Name: bob size='small', flavor='coke'}]|5.0
 === RECEIPT ===|2026-12-03T21:24:38.863037500|1|[Sandwich: Name: Billybob Toppings List: Toppings{toppings=[salami, ham, bacon, provolone, lettuce, mayo, pickles]}, Bread:' rye', Is Toasted?: false, Size:' large'}]|16.75
+=== RECEIPT ===|2026-12-04T08:24:01.151935200|1|[Sandwich: Name: Zeke Toppings List: Toppings{toppings=[salami, american, cheddar, lettuce, thousand island, pickles]}, Bread:' wheat', Is Toasted?: false, Size:' medium'}, Chips{Name: Zeke flavor='plain potatoe'}]|12.6
+=== RECEIPT ===|2026-12-04T08:38:11.242049|1|[Sandwich: Name: Jeremiah Toppings List: Toppings{toppings=[steak, ham, provolone, lettuce, thousand island, pickles, peppers, onions]}, Bread:' rye', Is Toasted?: false, Size:' large'}]|15.25
+=== RECEIPT ===|2026-12-04T09:33:33.387606|1|[Sandwich: Name: Owen Toppings List: Toppings{toppings=[salami, ham, lettuce, thousand island, pickles, provolone]}, Bread:' wheat', Is Toasted?: true, Size:' large'}]|15.25

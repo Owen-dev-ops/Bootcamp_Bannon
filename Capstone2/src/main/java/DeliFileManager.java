@@ -5,7 +5,7 @@ public class DeliFileManager {
     public static Deli getDeli(){
         Deli deli = new Deli("", "", "");
         try {
-            FileReader fileReader = new FileReader("src/main/resources/CornerSlicersDeliReceipts.psv");
+            FileReader fileReader = new FileReader("src/main/resources/Katz'sDelicatessenReceipts.psv");
             BufferedReader bufferedReader = new BufferedReader(fileReader);
             String row;
 
@@ -30,7 +30,7 @@ public class DeliFileManager {
 
     public static void writeToReceipts(List<Receipt>receipts){
         try{
-            FileWriter fileWriter = new FileWriter("src/main/resources/CornerSlicersDeliReceipts.psv", true);
+            FileWriter fileWriter = new FileWriter("src/main/resources/Katz'sDelicatessenReceipts.psv", true);
             BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
 
             for(Receipt receipt : receipts){
