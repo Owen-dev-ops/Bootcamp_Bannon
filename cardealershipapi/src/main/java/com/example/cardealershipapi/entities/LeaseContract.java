@@ -36,7 +36,7 @@ public class LeaseContract {
     @Column
     private String vin;
 
-    @NotBlank(message = "Contract Date is required")
+    @NotNull(message = "Contract Date is required")
     @Column
     private LocalDate contractDate;
 

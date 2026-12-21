@@ -19,7 +19,7 @@ public class VehicleController {
     private VehicleService vehicleService;
 
 
-    /* Get */
+    /* GET */
     @GetMapping
     public ResponseEntity<List<Vehicle>> getAllVehicles(){
         List<Vehicle> vehicles = vehicleService.getAllVehicles();
@@ -127,7 +127,7 @@ public class VehicleController {
     }
 
     @GetMapping("/search/vin")
-    public ResponseEntity<Optional<Vehicle>> searchVehiclesByMaxMileage(@RequestParam String vin){
+    public ResponseEntity<Optional<Vehicle>> searchVehiclesByVin(@RequestParam String vin){
         Optional<Vehicle> vehicles = vehicleService.searchVehiclesByVin(vin);
         if(!vehicles.isEmpty()){
             return new ResponseEntity<>(vehicles, HttpStatus.OK);
