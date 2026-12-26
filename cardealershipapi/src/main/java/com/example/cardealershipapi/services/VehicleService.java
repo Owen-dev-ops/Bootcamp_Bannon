@@ -92,11 +92,11 @@ public class VehicleService {
 
         Vehicle vehicleToUpdate = updatedVehicle.get();
 
-        vehicleToUpdate.setDealershipId(vehicle.getDealershipId());
-        vehicleToUpdate.setColor(vehicle.getColor());
-        vehicleToUpdate.setOdometer(vehicle.getOdometer());
-        vehicleToUpdate.setSalePrice(vehicle.getSalePrice());
-        vehicleToUpdate.setIsSold(vehicle.getIsSold());
+        if(vehicle.getDealershipId() != null) vehicleToUpdate.setDealershipId(vehicle.getDealershipId());
+        if(vehicle.getColor() != null)vehicleToUpdate.setColor(vehicle.getColor());
+        if(vehicle.getOdometer() != null)vehicleToUpdate.setOdometer(vehicle.getOdometer());
+        if(vehicle.getSalePrice() != null)vehicleToUpdate.setSalePrice(vehicle.getSalePrice());
+        if(vehicle.getIsSold() != null)vehicleToUpdate.setIsSold(vehicle.getIsSold());
 
         vehicleRepository.save(vehicleToUpdate);
         return vehicleToUpdate;
