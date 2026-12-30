@@ -32,7 +32,7 @@ class ProductService {
                 else { qs = sub; }
             }
 
-            return qs.length > 0 ? `?${qs}` : "";
+            return qs.length > 0 ? `?${qs}` : "?featured=true";
         }
     }
 

@@ -20,7 +20,7 @@ public class Product
     private BigDecimal price;
 
     @Column(name = "category_id")
-    private int categoryId;
+    private Integer categoryId;
 
     @Column(name = "description")
     private String description;
@@ -29,10 +29,10 @@ public class Product
     private String subCategory;
 
     @Column(name = "stock")
-    private int stock;
+    private Integer stock;
 
     @Column(name = "featured")
-    private boolean isFeatured;
+    private Boolean isFeatured;
 
     @Column(name = "image_url")
     private String imageUrl;
@@ -84,7 +84,7 @@ public class Product
         this.price = price;
     }
 
-    public int getCategoryId()
+    public Integer getCategoryId()
     {
         return categoryId;
     }
@@ -114,7 +114,7 @@ public class Product
         this.subCategory = subCategory;
     }
 
-    public int getStock()
+    public Integer getStock()
     {
         return stock;
     }
@@ -124,7 +124,7 @@ public class Product
         this.stock = stock;
     }
 
-    public boolean isFeatured()
+    public Boolean isFeatured()
     {
         return isFeatured;
     }

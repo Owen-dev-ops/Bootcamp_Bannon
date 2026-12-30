@@ -17,7 +17,7 @@ public class ProductService
         this.productRepository = productRepository;
     }
 
-    public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory)
+    public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory, Boolean featured)
     {
         List<Product> products = categoryId != null
                 ? productRepository.findByCategoryId(categoryId)
@@ -27,7 +27,7 @@ public class ProductService
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                        .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .filter(Product::isFeatured)
+                       .filter(p -> featured == null || !featured || Boolean.TRUE.equals(p.isFeatured()))
                        .toList();
     }
 
@@ -50,14 +50,16 @@ public class ProductService
     public Product update(int productId, Product product)
     {
         Product existing = productRepository.findById(productId).orElseThrow();
-        existing.setName(product.getName());
-        existing.setPrice(product.getPrice());
-        existing.setCategoryId(product.getCategoryId());
-        existing.setDescription(product.getDescription());
-        existing.setSubCategory(product.getSubCategory());
-        existing.setFeatured(product.isFeatured());
-        existing.setImageUrl(product.getImageUrl());
-        return productRepository.save(existing);
+        if(product.getName() != null) existing.setName(product.getName());
+        if(product.getPrice() != null) existing.setPrice(product.getPrice());
+        if(product.getCategoryId() != null) existing.setCategoryId(product.getCategoryId());
+        if(product.getDescription() != null) existing.setDescription(product.getDescription());
+        if(product.getSubCategory() != null) existing.setSubCategory(product.getSubCategory());
+        if(product.getStock() != null) existing.setStock(product.getStock());
+        if(product.isFeatured() != null) existing.setFeatured(product.isFeatured());
+        if(product.getImageUrl() != null) existing.setImageUrl(product.getImageUrl());
+        productRepository.save(existing);
+        return existing;
     }
 
     public void delete(int productId)
