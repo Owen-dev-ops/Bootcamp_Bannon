@@ -5,6 +5,7 @@ import org.videogamestoreapi.models.Category;
 import org.videogamestoreapi.repository.CategoryRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoryService
@@ -19,29 +20,48 @@ public class CategoryService
     public List<Category> getAllCategories()
     {
         // get all categories
-        return null;
+        return categoryRepository.findAll();
     }
 
-    public Category getById(int categoryId)
+    public Optional<Category> getById(int categoryId)
     {
         // get category by id
-        return null;
+        return categoryRepository.findById(categoryId);
     }
 
     public Category create(Category category)
     {
         // create a new category
-        return null;
+        return categoryRepository.save(category);
     }
 
     public Category update(int categoryId, Category category)
     {
         // update category and return the updated category
-        return null;
+        Optional<Category> updatedCategory = categoryRepository.findById(categoryId);
+
+        if(updatedCategory.isEmpty()){
+            return null;
+        }
+
+        Category categoryToUpdate = updatedCategory.get();
+
+        if(category.getCategoryId() != null) categoryToUpdate.setCategoryId(category.getCategoryId());
+        if(category.getName() != null) categoryToUpdate.setName(category.getName());
+        if(category.getDescription() != null) categoryToUpdate.setDescription(category.getDescription());
+
+        categoryRepository.save(categoryToUpdate);
+        return categoryToUpdate;
     }
 
-    public void delete(int categoryId)
+    public boolean delete(int categoryId)
     {
         // delete category
+        Optional<Category> categoryToDelete = categoryRepository.findById(categoryId);
+        if(categoryToDelete.isPresent()){
+            categoryRepository.delete(categoryToDelete.get());
+            return true;
+        }
+        return false;
     }
 }

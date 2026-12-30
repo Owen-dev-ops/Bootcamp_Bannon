@@ -9,7 +9,7 @@ public class Category
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "category_id")
-    private int categoryId;
+    private Integer categoryId;
 
     @Column(name = "name")
     private String name;
@@ -21,14 +21,14 @@ public class Category
     {
     }
 
-    public Category(int categoryId, String name, String description)
+    public Category(Integer categoryId, String name, String description)
     {
         this.categoryId = categoryId;
         this.name = name;
         this.description = description;
     }
 
-    public int getCategoryId()
+    public Integer getCategoryId()
     {
         return categoryId;
     }

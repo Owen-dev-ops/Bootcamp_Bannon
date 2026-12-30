@@ -12,7 +12,6 @@ import java.util.Optional;
 public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
 
     // SELECT * FROM vehicles WHERE column LIKE '%make, model, vehicleType, etc...%';
-    // TODO: Finish these then figure out number searchs (see opencode chat)
     List<Vehicle> findByMakeContainingIgnoreCase(String make);
     List<Vehicle> findByModelContainingIgnoreCase(String model);
     List<Vehicle> findByColorContainingIgnoreCase(String color);
