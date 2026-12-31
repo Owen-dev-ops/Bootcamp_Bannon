@@ -1,11 +1,5 @@
 Bugs: 
 
-- Search results are too low at max. Currently it is $200 when it should be probably at least $1000 to account for future products and to allow current products to be searched correctly. This bug can be found in ProductService
-
-
-- Products listed as not featured dont show in catergory or price search results
-
-- Website ui min and max price sliders both named "minimum price"
  
 
 
@@ -15,15 +9,6 @@ Next Commit:
 
 TODO:
 
-Added test for ProductService search(); (Not yet finished) Left off: completing ProdutService searchFilterTest() utilizing spring boots mockito
-
-Make it so unfeatured products appear in search results
-
-Raise max price users can search by to 10k 
-
-(Should be fixed but check) fix ui so that the sliders are named properly
-
-Raised min and max price to account for all store items and any future items added. User can now filter between 0 and 1000 instead of 0 and 200
 
 
 
